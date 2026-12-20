@@ -1,0 +1,37 @@
+// KPI card pattern used for every unit measure.
+// Example shown for Revenue. Repeat the four companions for each KPI.
+
+Revenue =
+SUM ( Fact_Sales[Revenue] )
+
+Revenue vs PM =
+CALCULATE ( [Revenue], DATEADD ( Dim_Date[Date], -1, MONTH ) )
+
+Revenue MoM Icon =
+VAR Cur = [Revenue]
+VAR Prev = [Revenue vs PM]
+RETURN
+    IF ( ISBLANK ( Prev ), BLANK (), IF ( Cur >= Prev, "▲", "▼" ) )
+
+Revenue MoM Label =
+VAR Prev = [Revenue vs PM]
+VAR Delta = [Revenue] - Prev
+RETURN
+    IF (
+        ISBLANK ( Prev ),
+        BLANK (),
+        "vs Previous Month: " & [Revenue MoM Icon] & " " & FORMAT ( ABS ( Delta ), "#,0.00" )
+    )
+
+// Used in conditional formatting (Format by: Field value)
+Revenue Label Color =
+VAR Cur = [Revenue]
+VAR Prev = [Revenue vs PM]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Prev ), "#333333",
+        Cur > Prev, "#2E8B57",
+        Cur < Prev, "#A23B2A",
+        "#333333"
+    )
