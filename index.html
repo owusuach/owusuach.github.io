@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owusu Achiaw · Data and Strategy Analyst</title>
+<meta name="description" content="Owusu Achiaw: data and strategy analyst in Ghana's downstream petroleum sector. Power BI, DAX, SQL and Python. Reports directly to a COO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1f2937;
+    --ink-soft: #4b5563;
+    --accent: #2f6f4f;
+    --soft: #b8d8c4;
+    --bg: #f7f7f5;
+    --card: #ffffff;
+    --line: #e2e4e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Outfit", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 17px; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(31,41,55,.97); color: #fff; }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
+  nav .brand { font-weight: 600; }
+  nav .links a { text-decoration: none; margin-left: 22px; font-size: 15px; color: #d1d5db; }
+  nav .links a:hover { color: #fff; }
+
+  header { background: var(--ink); color: #fff; padding: 76px 0 64px; position: relative; overflow: hidden; }
+  header::after { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; border: 60px solid rgba(184,216,196,.12); }
+  .eyebrow { display: inline-block; font-size: 14px; color: var(--ink); background: var(--soft); padding: 4px 12px; border-radius: 4px; font-weight: 600; margin-bottom: 22px; }
+  h1 { font-size: clamp(38px, 6vw, 58px); font-weight: 700; line-height: 1.08; margin-bottom: 14px; }
+  .role { font-size: 22px; font-weight: 500; color: var(--soft); margin-bottom: 14px; }
+  .lede { font-size: 19px; font-weight: 300; max-width: 660px; color: #d1d5db; }
+  .cta { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .btn { text-decoration: none; padding: 11px 22px; border-radius: 6px; font-weight: 500; font-size: 16px; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { border: 1px solid rgba(255,255,255,.45); color: #fff; }
+
+  .strip { background: #fff; border-bottom: 1px solid var(--line); }
+  .strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .strip .wrap > div { padding: 26px 18px; border-left: 1px solid var(--line); }
+  .strip .wrap > div:first-child { border-left: 0; padding-left: 0; }
+  .strip b { display: block; font-size: 17px; font-weight: 600; }
+  .strip span { font-size: 14.5px; color: var(--ink-soft); }
+
+  section { padding: 68px 0; }
+  h2 { font-size: 30px; font-weight: 600; margin-bottom: 8px; }
+  .sub { color: var(--ink-soft); margin-bottom: 34px; max-width: 700px; }
+
+  .offer { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .offer div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+  .offer h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .offer p { font-size: 15.5px; color: var(--ink-soft); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 26px; display: flex; flex-direction: column; text-decoration: none; transition: border-color .2s, transform .2s; border-top: 4px solid var(--accent); }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card h3 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .card dl { font-size: 15px; color: var(--ink-soft); flex: 1; }
+  .card dt { font-weight: 600; color: var(--ink); font-size: 13.5px; margin-top: 8px; }
+  .card dd { margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .tag { font-size: 13px; background: #eaf3ee; color: var(--ink); padding: 3px 10px; border-radius: 20px; }
+  .more { margin-top: 16px; font-weight: 500; font-size: 15px; color: var(--accent); }
+
+  .exp { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .timeline { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; }
+  .job { padding: 0 0 22px 20px; border-left: 2px solid var(--soft); position: relative; }
+  .job::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+  .job h3 { font-size: 18px; font-weight: 600; }
+  .job .org { font-size: 15px; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
+  .job ul { padding-left: 18px; font-size: 15.5px; color: var(--ink-soft); }
+  .side h3 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+  .side ul { list-style: none; font-size: 15px; margin-bottom: 26px; }
+  .side li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+  .skills h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .skills p { font-size: 15px; color: var(--ink-soft); }
+
+  .contact { background: var(--ink); color: #fff; text-align: center; }
+  .contact h2 { margin-bottom: 10px; }
+  .contact p { color: #d1d5db; max-width: 600px; margin: 0 auto; }
+  .contact .cta { justify-content: center; }
+
+  footer { background: #111827; color: #9ca3af; padding: 22px 0; font-size: 14px; text-align: center; }
+
+  @media (max-width: 760px) {
+    .strip .wrap, .timeline { grid-template-columns: 1fr; }
+    .strip .wrap > div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+    nav .links a:not(.keep) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">Owusu Achiaw</span>
+    <span class="links">
+      <a href="#offer">What I Do</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a class="keep" href="#contact">Contact</a>
+    </span>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">Ghana Downstream Petroleum · Data and Strategy</span>
+    <h1>Owusu Achiaw</h1>
+    <p class="role">Data and Strategy Analyst · Power BI · SQL · Python</p>
+    <p class="lede">I build the reports and dashboards a COO uses to decide. Petroleum engineer by training, former station manager, now reporting directly to the Chief Operating Officer of a Ghanaian oil marketing company.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See My Work</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/owusu-achiaw-374780175/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/owusuach" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>Reports to the COO</b><span>Strategic execution and performance monitoring</span></div>
+    <div><b>5 Portfolio Projects</b><span>Market analysis, BI models, dashboards</span></div>
+    <div><b>Field to Boardroom</b><span>Ran a retail station before moving into strategy</span></div>
+    <div><b>Engineer by Training</b><span>BSc Petroleum Engineering · NEBOSH IGC</span></div>
+  </div>
+</div>
+
+<section id="offer">
+  <div class="wrap">
+    <h2>What I Do</h2>
+    <p class="sub">The work I do week to week as Strategic Execution Analyst.</p>
+    <div class="offer">
+      <div><h3>Executive Reporting</h3><p>Turn raw operational and market data into short, decision-ready reports for senior leadership, ending with the questions they need to answer.</p></div>
+      <div><h3>Power BI Development</h3><p>Data models, DAX measure libraries, dynamic formatting and multi-unit KPI dashboards built to run on ERP data (Dynamics 365 Business Central).</p></div>
+      <div><h3>SQL and Python Analysis</h3><p>Clean messy regulator files, standardise entities, and compute share, rank, growth and concentration with window functions and pandas.</p></div>
+      <div><h3>Market and Competitor Analysis</h3><p>Track competitors' volumes, market share and rank movement from NPA data, and explain what the shifts mean for the business.</p></div>
+      <div><h3>Performance Monitoring</h3><p>Set up KPIs, targets and month-on-month tracking across Retail, Operations, Finance, Network Development and Non Fuel Services.</p></div>
+      <div><h3>AI-Assisted Analytics</h3><p>Use Claude through the Power BI Modeling MCP server to build and test models faster, with every output reviewed before use.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="padding-top:0">
+  <div class="wrap">
+    <h2>Selected Projects</h2>
+    <p class="sub">Each case study shows the business problem, what I built and the code. Confidential figures are left out; methods are shown in full.</p>
+    <div class="grid">
+      <a class="card" href="projects/downstream-pulse/">
+        <h3>Downstream Pulse</h3>
+        <dl>
+          <dt>Problem</dt><dd>NPA publishes OMC volumes in raw workbooks few people can read quickly.</dd>
+          <dt>Built</dt><dd>A pipeline that ranks every OMC by product, with growth, share and HHI, published as infographics and a Power BI dashboard.</dd>
+        </dl>
+        <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Playwright</span></div>
+        <span class="more">Read the case study →</span>
+      </a>
+      <a class="card" href="projects/uppf-market-review/">
+        <h3>Ghana UPPF Market Review</h3>
+        <dl>
+          <dt>Problem</dt><dd>The COO needed a clear view of market size and how competitors' positions shifted over the years.</dd>
+          <dt>Built</dt><dd>A Power BI model and SQL queries on UPPF orders, and a multi-part executive review.</dd>
+        </dl>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">DAX</span></div>
+        <span class="more">Read the case study →</span>
+      </a>
+      <a class="card" href="projects/unit-performance-dashboard/">
+        <h3>Unit Performance Dashboard</h3>
+        <dl>
+          <dt>Problem</dt><dd>Leadership had no single view of how each business unit performed against target.</dd>
+          <dt>Built</dt><dd>A company-wide KPI dashboard with one measure pattern for every KPI, designed for ERP data.</dd>
+        </dl>
+        <div class="tags"><span class="tag">Power BI (PBIP)</span><span class="tag">DAX</span><span class="tag">SQL</span><span class="tag">Business Central</span></div>
+        <span class="more">Read the case study →</span>
+      </a>
+      <a class="card" href="projects/npabi-semantic-model/">
+        <h3>NPABI Semantic Model</h3>
+        <dl>
+          <dt>Problem</dt><dd>Every report needed the same volume measures and one consistent number format.</dd>
+          <dt>Built</dt><dd>A shared DAX library with K/M/B formatting, with Claude connected through the MCP server.</dd>
+        </dl>
+        <div class="tags"><span class="tag">DAX</span><span class="tag">MCP</span><span class="tag">Claude</span></div>
+        <span class="more">Read the case study →</span>
+      </a>
+      <a class="card" href="projects/retail-station-analytics/">
+        <h3>Retail Station Analytics</h3>
+        <dl>
+          <dt>Problem</dt><dd>Rising electricity use and a sudden four-person staff shortfall at the station I managed.</dd>
+          <dt>Built</dt><dd>A before-and-after usage analysis, and a two-shift cover plan proposed to management.</dd>
+        </dl>
+        <div class="tags"><span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">Operations</span></div>
+        <span class="more">Read the case study →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="exp">
+  <div class="wrap timeline">
+    <div>
+      <h2 style="margin-bottom:28px">Experience</h2>
+      <div class="job">
+        <h3>Strategic Execution Analyst</h3>
+        <div class="org">ICON Energy Limited · reports to the COO</div>
+        <ul>
+          <li>Prepare executive market reviews on UPPF and NPA data for the COO</li>
+          <li>Build the company-wide unit performance dashboard in Power BI</li>
+          <li>Track ICON's market share and rank against other OMCs</li>
+          <li>Prepare business proposals to institutional fuel customers</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Site Manager</h3>
+        <div class="org">ICON Filling Station, Legon</div>
+        <ul>
+          <li>Ran station operations, staff, reporting and business development</li>
+          <li>Analysed utility costs and staffing cover, and took proposals to management</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Earlier Roles</h3>
+        <div class="org">Ghana National Petroleum Corporation · Sentuo Oil Refinery Limited</div>
+      </div>
+    </div>
+    <div class="side">
+      <h3>Education</h3>
+      <ul><li>BSc Petroleum Engineering, University of Energy and Natural Resources</li></ul>
+      <h3>Certification</h3>
+      <ul><li>NEBOSH International General Certificate</li></ul>
+      <h3>Tools</h3>
+      <ul>
+        <li>Power BI, DAX, Power Query</li>
+        <li>SQL (CTEs, window functions)</li>
+        <li>Python (pandas), Excel</li>
+        <li>Dynamics 365 Business Central</li>
+        <li>Claude, MCP</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Get in Touch</h2>
+    <p>For questions about any of these projects, Downstream Pulse, or Ghana's downstream petroleum data, reach me on LinkedIn.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/owusu-achiaw-374780175/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/owusuach" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>Owusu Achiaw · Ghana</footer>
+
+</body>
+</html>
