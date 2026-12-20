@@ -1,0 +1,51 @@
+// NPABI measure pattern
+// Table and column names are generic. Replace them with the names in your model.
+
+// ---------- Base ----------
+Total Volume =
+SUM ( Fact_Volume[Volume] )
+
+// ---------- Time comparisons ----------
+Volume PM =
+CALCULATE ( [Total Volume], DATEADD ( Dim_Date[Date], -1, MONTH ) )
+
+Volume PY =
+CALCULATE ( [Total Volume], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )
+
+Volume MoM % =
+VAR Prior = [Volume PM]
+RETURN
+    IF ( NOT ISBLANK ( Prior ) && Prior <> 0, DIVIDE ( [Total Volume] - Prior, Prior ) )
+
+Volume YoY % =
+VAR Prior = [Volume PY]
+RETURN
+    IF ( NOT ISBLANK ( Prior ) && Prior <> 0, DIVIDE ( [Total Volume] - Prior, Prior ) )
+
+// ---------- Share and rank ----------
+Market Share % =
+DIVIDE (
+    [Total Volume],
+    CALCULATE ( [Total Volume], REMOVEFILTERS ( Dim_Company ) )
+)
+
+Company Rank =
+IF (
+    NOT ISBLANK ( [Total Volume] ),
+    RANKX ( ALL ( Dim_Company[Company] ), [Total Volume], , DESC, DENSE )
+)
+
+// ---------- Dynamic K / M / B format string ----------
+// Set as the measure's format string expression (Format: Dynamic).
+// Shows 950.00K L, 75.00M L, 1.33B L. Use "kg" instead of "L" for LPG.
+Total Volume Format =
+VAR v = ABS ( [Total Volume] )
+VAR unit = IF ( SELECTEDVALUE ( Dim_Product[Product] ) = "LPG", " kg", " L" )
+RETURN
+    SWITCH (
+        TRUE (),
+        v >= 1E9, "#,0.00,,,""B" & unit & """",
+        v >= 1E6, "#,0.00,,""M" & unit & """",
+        v >= 1E3, "#,0.00,""K" & unit & """",
+        "#,0.00""" & unit & """"
+    )
