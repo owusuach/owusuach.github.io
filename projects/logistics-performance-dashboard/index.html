@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logistics performance dashboard</title>
+<meta name="claude:search" content="A portfolio case study for a four-page Power BI logistics dashboard. It shows the business problem, the main findings, a working four-page dashboard with filters for year, month, carrier, warehouse, region and status, how the report was built, and notes on the data. White, dark slate and green, matching the portfolio site it belongs to.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f7f7f5;--ink:#1f2937;--soft:#4b5563;--panel:#fff;--line:#e2e4e0;--bar:#b8d8c4;--or:#2f6f4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.band>*{max-width:1040px;margin-inline:auto}
+h1,h2,h3,p,dl,dd,figure{margin:0}h1,h2{font-weight:600;line-height:1.08;text-wrap:balance}h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch;margin-inline:0}h2{font-size:clamp(26px,3vw,36px);margin-bottom:24px}h3{font-size:19px;line-height:1.3;margin-bottom:6px}
+p{max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.top{background:#1f2937;color:#fff;padding-bottom:0}.top .in{display:grid;gap:16px}.top .by{font-weight:600}
+.view{background:linear-gradient(#1f2937 260px,var(--bg) 260px);padding-top:28px}
+a:focus-visible{outline:3px solid #6fae8c;outline-offset:3px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}.stackp{display:grid;gap:20px;align-content:start}
+.panel{background:var(--panel)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:16px;margin-bottom:10px}.row i{display:block;height:20px;border-radius:4px;background:var(--bar)}.row.hi i{background:var(--or)}.row b{text-align:right;font-variant-numeric:tabular-nums}
+.note{color:var(--soft);font-size:15px}
+.end{background:#1f2937;color:#fff}.end a:focus-visible{outline-color:#fff}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:128px minmax(0,1fr) 60px;font-size:15px}}
+.nav{padding-block:0;background:#1f2937;color:#fff;border-bottom:1px solid #ffffff26}.nav div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px}.nav a{display:inline-flex;align-items:center;min-height:44px;color:#d1d5db;text-decoration:none}.nav a:hover{color:#fff}
+.view>*{max-width:1320px}
+</style><link rel="stylesheet" href="dashboard.css"></head><body>
+<nav class="band nav"><div><strong>Owusu Achiaw</strong><a href="https://owusuach.github.io/#projects">All projects</a></div></nav>
+<header class="band top"><div class="in">
+<h1>Where deliveries run late, and what to fix first</h1>
+<p>A four-page Power BI report for the operations manager of WW Logistics, a fictional shipping company in Ghana. It shows which carriers, warehouses and destinations run late, what delivery costs, and what to investigate first.</p>
+</div></header>
+
+<section class="band view" aria-label="Interactive dashboard"><div id="dash"><p id="load" class="msg" style="grid-column:1/-1">Loading 7,796 shipments…</p></div>
+<p class="note" style="margin-top:14px">This is a web version of the Power BI report, using the same data and definitions.</p></section>
+
+<section class="band panel"><div class="two"><div><h2>In this sample data, DHL and FedEx run late most often</h2><div id="bars"></div><p class="note">Share of each carrier's shipments that arrived late or are overdue, all dates.</p></div>
+<div class="stackp"><h2 style="margin:0">What to do first</h2>
+<div><h3>Trace the 107 shipments over 30 days overdue</h3><p>They have no delivery date, so the report counts them as not yet received.</p></div>
+<div><h3>Promise seven days or more</h3><p>The report estimates that on-time delivery could rise from 80.63% to 91.38%.</p></div>
+<div><h3>Agree set freight rates</h3><p>Freight cost does not follow distance or weight.</p></div>
+<div><h3>Correct the recorded statuses</h3><p>407 of the 423 shipments marked failed or returned have a delivery date.</p></div></div></div></section>
+
+<section class="band"><h2>How it was built</h2><div class="two">
+<div class="stackp"><div><h3>Clean</h3><p>Six raw files with repeated rows, mixed date formats and statuses in several spellings, cleaned in Power Query. Unclear values are flagged, not hidden.</p></div>
+<div><h3>Model</h3><p>A star schema with DAX measures for on-time rate, cost, journey time and overdue shipments.</p></div></div>
+<div class="stackp"><div><h3>Compare fairly</h3><p>A carrier given ten days will look better than one given three. The report compares each on-time rate with the rate its promised days would normally give.</p></div>
+<div><h3>Design</h3><p>Four pages that share the same filters, with titles that state the finding and a recommended action beside each table.</p></div></div></div></section>
+
+<section class="band panel"><h2>About the data</h2><div class="stackp"><p><strong>Most of this data is simulated.</strong> The 569 shipments from January to March 2024 come from the original practice files. The 7,227 from April 2024 onwards were generated to extend the analysis to three years, so the findings show the method and are not evidence about real carriers.</p>
+<p>The original files described a Nigerian business. Places, company names and currency were changed to a Ghanaian setting, at a fixed rate of 115 naira to one cedi. DHL, FedEx, UPS and Aramex kept their names.</p></div></section>
+
+<footer class="band end"><p>Owusu Achiaw. <a href="https://www.linkedin.com/in/owusu-achiaw-374780175/">Connect on LinkedIn</a></p></footer>
+<script>{
+const $=i=>document.getElementById(i);
+const C=[["DHL",26.01],["FedEx",23.34],["Aramex",21.05],["Sika Logistics",20.82],["UPS",19.54],["Nsroma Express",18.47],["Pra River Logistics",17.61],["Oda Road Transport",16.15]];
+$("bars").innerHTML=C.map((c,i)=>`<div class="row${i<2?" hi":""}"><span>${c[0]}</span><i style="width:${c[1]/30*100}%"></i><b>${c[1].toFixed(2)}%</b></div>`).join("");
+}</script><script src="dashboard.js"></script></body></html>
